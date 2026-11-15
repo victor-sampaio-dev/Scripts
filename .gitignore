@@ -1,0 +1,48 @@
+# Segredos — nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.*
+my.cnf
+.my.cnf
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+dist/
+build/
+
+# Dumps e backups (costumam ser grandes e conter dados reais)
+*.sql.gz
+*.dump
+*.bak
+backup/
+dumps/
+
+# Logs e saída temporária
+*.log
+logs/
+tmp/
+temp/
+
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
