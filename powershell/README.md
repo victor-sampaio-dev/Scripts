@@ -2,6 +2,28 @@
 
 Scripts para administração e diagnóstico de Windows. A maior parte nasce de atendimento de suporte N1.
 
+## Scripts disponíveis
+
+### [`diagnostico-maquina.ps1`](diagnostico-maquina.ps1)
+
+Levanta sistema, disco, memória, pagefile, CPU, bateria, inicialização e rede, classifica cada área como `OK` / `ATENCAO` / `CRITICO` e devolve uma nota de 0 a 100.
+
+Somente leitura, sem necessidade de administrador na máquina local.
+
+```powershell
+# Relatório da máquina local
+.\diagnostico-maquina.ps1
+
+# Incluindo atualizações pendentes (mais lento)
+.\diagnostico-maquina.ps1 -IncluirAtualizacoes
+
+# Máquina remota (exige WinRM no destino)
+.\diagnostico-maquina.ps1 -ComputerName "PC-FINANCEIRO-02"
+
+# Saída em JSON para anexar em chamado
+.\diagnostico-maquina.ps1 -Json | Out-File diagnostico.json -Encoding utf8
+```
+
 ## O que vive aqui
 
 - Diagnóstico de máquina: memória, disco, CPU, uptime, pagefile
