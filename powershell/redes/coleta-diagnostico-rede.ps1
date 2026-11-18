@@ -11,7 +11,9 @@
     Somente leitura: não altera nada na máquina. Sem administrador alguns dados podem faltar.
 
 .PARAMETER Destino
-    Pasta onde o relatório será gravado. Padrão: a pasta do script.
+    Pasta onde o relatório será gravado. Se omitido, procura automaticamente a
+    primeira pasta gravável entre: pasta do script, Downloads, Área de Trabalho
+    e TEMP. Assim nunca falha ao rodar de pastas protegidas (ex.: System32).
 
 .PARAMETER Chamado
     Número do chamado, usado no nome do arquivo e no cabeçalho do relatório.
@@ -39,14 +41,56 @@ function Invoke-Coleta {
     param([string]$Destino, [string]$Chamado)
 
     # ---- onde salvar -------------------------------------------------------
-    if ([string]::IsNullOrWhiteSpace($Destino)) {
-        $Destino = $script:PastaDoScript
+    # Descobre uma pasta gravavel. Se -Destino nao foi informado, tenta em
+    # ordem: pasta do script, Downloads, Area de Trabalho e, por fim, TEMP.
+    # Isso evita o erro de "acesso negado" ao rodar de pastas protegidas
+    # (ex.: C:\Windows\System32) ou ao colar a funcao direto no console.
+    function Test-PastaGravavel {
+        param([string]$Pasta)
+        if ([string]::IsNullOrWhiteSpace($Pasta)) { return $false }
+        if (-not (Test-Path $Pasta)) { return $false }
+        try {
+            $teste = Join-Path $Pasta (".coleta_write_test_{0}" -f ([guid]::NewGuid().ToString('N')))
+            [System.IO.File]::WriteAllText($teste, 'x')
+            Remove-Item $teste -Force -ErrorAction SilentlyContinue
+            return $true
+        } catch { return $false }
     }
 
-    if (-not (Test-Path $Destino)) {
-        Write-Host "Pasta de destino nao encontrada: $Destino"
-        return
+    if ([string]::IsNullOrWhiteSpace($Destino)) {
+        $candidatas = @(
+            $script:PastaDoScript,
+            (Join-Path $env:USERPROFILE 'Downloads'),
+            [Environment]::GetFolderPath('Desktop'),
+            $env:TEMP
+        )
+        $Destino = $candidatas | Where-Object { Test-PastaGravavel $_ } | Select-Object -First 1
+
+        if ([string]::IsNullOrWhiteSpace($Destino)) {
+            Write-Host "Nao encontrei nenhuma pasta gravavel automaticamente."
+            Write-Host "Use -Destino para apontar uma pasta onde voce tenha permissao de escrita."
+            return
+        }
     }
+    else {
+        # Usuario informou a pasta: cria se nao existir e valida a escrita.
+        if (-not (Test-Path $Destino)) {
+            try {
+                New-Item -ItemType Directory -Path $Destino -Force -ErrorAction Stop | Out-Null
+            } catch {
+                Write-Host "Nao foi possivel criar a pasta de destino: $Destino"
+                Write-Host "Motivo: $($_.Exception.Message)"
+                return
+            }
+        }
+        if (-not (Test-PastaGravavel $Destino)) {
+            Write-Host "Sem permissao de escrita em: $Destino"
+            Write-Host "Use -Destino para apontar outra pasta."
+            return
+        }
+    }
+
+    Write-Host "Pasta de destino: $Destino"
 
     $carimbo = Get-Date -Format "yyyy-MM-dd_HHmm"
     $nome    = "rede_$($env:COMPUTERNAME)_$carimbo"
