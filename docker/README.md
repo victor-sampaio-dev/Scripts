@@ -2,6 +2,14 @@
 
 Arquivos Compose, imagens e rotinas de container.
 
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| [`stacks/`](stacks/) | Ambientes completos com Docker Compose, uma pasta por stack. |
+| [`imagens/`](imagens/) | `Dockerfile` de aplicações. |
+| [`rotinas/`](rotinas/) | Scripts de apoio para containers. |
+
 ## O que vive aqui
 
 - `docker-compose.yml` de ambientes de desenvolvimento: MySQL, MongoDB, Redis
@@ -11,11 +19,10 @@ Arquivos Compose, imagens e rotinas de container.
 
 ## Organização
 
-Uma pasta por stack, cada uma independente:
+Dentro de [`stacks/`](stacks/), uma pasta por stack, cada uma independente:
 
 ```
-docker/
-├── README.md
+docker/stacks/
 ├── mysql-dev/
 │   ├── docker-compose.yml
 │   ├── .env.example

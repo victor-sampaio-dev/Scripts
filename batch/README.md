@@ -2,6 +2,15 @@
 
 Scripts para ambientes Windows onde PowerShell não é opção.
 
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| [`diagnostico/`](diagnostico/) | Levantamento rápido da máquina sem depender de PowerShell. |
+| [`redes/`](redes/) | Rotinas de rede por duplo clique. |
+| [`manutencao/`](manutencao/) | Limpeza e rotinas para Windows legado. |
+| [`instalacao/`](instalacao/) | Pontos de entrada de instaladores e configurações iniciais. |
+
 ## Quando usar isto em vez de PowerShell
 
 Batch é mais limitado e mais feio, mas ganha em três situações reais de suporte:

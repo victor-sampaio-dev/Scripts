@@ -2,6 +2,16 @@
 
 Scripts para Linux — servidores, WSL e manutenção de ambiente.
 
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| [`diagnostico/`](diagnostico/) | Uso de disco, memória, carga e processos em servidores Linux. |
+| [`redes/`](redes/) | Portas abertas, testes de conectividade e DNS. |
+| [`rotinas-backup/`](rotinas-backup/) | Cópia, compactação e rotação de arquivos e bancos. |
+| [`deploy/`](deploy/) | Publicação de aplicações e reinício de serviços com `systemctl`. |
+| [`manutencao/`](manutencao/) | Limpeza de logs, pacotes e rotinas periódicas. |
+
 ## O que vive aqui
 
 - Diagnóstico: uso de disco, memória, carga, processos

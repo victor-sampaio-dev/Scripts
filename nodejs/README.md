@@ -2,6 +2,15 @@
 
 Utilitários em JavaScript e TypeScript.
 
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| [`automacao/`](automacao/) | Build e automação de projetos. |
+| [`apis/`](apis/) | Consumo e teste de APIs REST. |
+| [`arquivos/`](arquivos/) | Geração e transformação de arquivos. |
+| [`cli/`](cli/) | Ferramentas de linha de comando. |
+
 ## O que vive aqui
 
 - Scripts de build e automação de projeto
@@ -25,7 +34,7 @@ npx tsx nome-do-script.ts
 Script que precisa de pacote externo fica em subpasta própria, com `package.json` isolado. Isso evita que uma dependência de um script quebre outro:
 
 ```
-nodejs/
+nodejs/arquivos/
 ├── README.md
 ├── renomear-lote.js          # só biblioteca nativa, roda direto
 └── relatorio-vendas/

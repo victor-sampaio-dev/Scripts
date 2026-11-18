@@ -2,6 +2,15 @@
 
 Scripts para MySQL — manutenção, diagnóstico e rotina de banco.
 
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| [`consultas/`](consultas/) | Somente leitura: seguro rodar em produção. |
+| [`manutencao/`](manutencao/) | Altera o estado do servidor, mas não os dados. |
+| [`migracoes/`](migracoes/) | Alteram o schema. Sempre numeradas e com backup antes. |
+| [`rotinas-backup/`](rotinas-backup/) | Backup e restauração de bancos MySQL. |
+
 ## O que vive aqui
 
 - Diagnóstico: consultas lentas, tamanho de tabela, índice não usado, conexões ativas
@@ -14,9 +23,9 @@ Scripts para MySQL — manutenção, diagnóstico e rotina de banco.
 
 Separe por intenção, porque o risco de cada um é diferente:
 
-- `consultas/` — somente leitura, seguro rodar em produção
-- `manutencao/` — altera estado do servidor, mas não os dados
-- `migracoes/` — altera schema, sempre numeradas e irreversíveis sem backup
+- [`consultas/`](consultas/) — somente leitura, seguro rodar em produção
+- [`manutencao/`](manutencao/) — altera estado do servidor, mas não os dados
+- [`migracoes/`](migracoes/) — altera schema, sempre numeradas e irreversíveis sem backup
 
 ## Regra de ouro
 

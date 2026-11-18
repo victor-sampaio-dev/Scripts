@@ -2,6 +2,16 @@
 
 Scripts de automação, manipulação de dados e integração com APIs.
 
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| [`arquivos/`](arquivos/) | Automação de arquivos e pastas. |
+| [`planilhas-relatorios/`](planilhas-relatorios/) | Leitura e geração de `.xlsx` e `.csv`. |
+| [`apis/`](apis/) | Consumo e teste de APIs REST. |
+| [`banco-de-dados/`](banco-de-dados/) | Carga, migração e extração de dados. |
+| [`utilitarios/`](utilitarios/) | Pequenas ferramentas de linha de comando. |
+
 ## O que vive aqui
 
 - Automação de arquivo: renomear em lote, organizar pasta, converter formato

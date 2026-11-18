@@ -16,7 +16,7 @@ Mantido por [Victor Hugo Sampaio Rufo](https://github.com/victor-sampaio-dev) �
 | [`nodejs/`](nodejs/) | Utilitários em JavaScript e TypeScript |
 | [`docker/`](docker/) | Compose, imagens e rotinas de container |
 
-Cada pasta tem um `README.md` próprio descrevendo o que vive ali e como rodar.
+Dentro de cada linguagem, os scripts ficam separados por finalidade, por exemplo [`powershell/redes/`](powershell/redes/) e [`powershell/diagnostico/`](powershell/diagnostico/). Cada pasta e subpasta tem um `README.md` próprio descrevendo o que vive ali e como rodar.
 
 ## Convenções
 
